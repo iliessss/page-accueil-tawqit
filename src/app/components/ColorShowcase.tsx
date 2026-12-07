@@ -67,7 +67,7 @@ export function ColorShowcase() {
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           className="text-center mb-20"
         >
           <h2 className="text-5xl md:text-7xl text-white mb-6">
@@ -180,7 +180,7 @@ export function ColorShowcase() {
                 initial={{ opacity: 0, scale: 0 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setSelectedColor(index)}

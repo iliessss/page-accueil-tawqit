@@ -28,47 +28,15 @@ const STORES = {
   android: 'https://play.google.com/store/apps/details?id=com.tawqit.tawqit',
 };
 
-const page = ({ lang, title, lede, authors, body, canonical, other, extraHead = '', description }) => `<!doctype html>
-<html lang="${lang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title} — Tawqit</title>
-<meta name="description" content="${description.replace(/"/g, '&quot;')}">
-<meta name="theme-color" content="#514668">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="canonical" href="https://tawqit.org${canonical}">
-<link rel="preload" href="/interventions/fonts/cormorant-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/interventions/fonts/literata-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/interventions/tokens.css">
-${extraHead}<link rel="stylesheet" href="/articles/article.css">
-<script>(function(){var t=null;try{t=localStorage.getItem('tawqit-theme')}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
-</head>
-<body>
-<header class="bandeau">
-  <a class="bandeau__logo" href="/" aria-label="Tawqit — ${lang === 'en' ? 'home' : 'accueil'}"><img src="/interventions/img/logo-tawqit-clair.png" width="414" height="360" alt="Tawqit"></a>
-  <nav class="bandeau__nav">
-    <a href="/#articles">${lang === 'en' ? '← All articles' : '← Tous les articles'}</a>
-    ${other ? `<a href="${other.href}" hreflang="${other.lang}">${other.label}</a>` : ''}
-    <button type="button" class="bandeau__theme" id="theme" aria-label="${lang === 'en' ? 'Toggle dark mode' : 'Basculer le mode sombre'}"><svg class="lune" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg><svg class="soleil" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></button>
-  </nav>
-</header>
-<main class="feuille">
-  <p class="surtitre">${lang === 'en' ? 'Scientific article' : 'Article scientifique'}</p>
+// Chaque article est un fragment HTML (corps.<lang>.html) affiché par l'appli React
+// (src/app/pages/ArticlePage.tsx) : même barre, même fond et même pied que le reste du site.
+const page = ({ lang, title, lede, authors, body }) => `<p class="surtitre">${lang === 'en' ? 'Scientific article' : 'Article scientifique'}</p>
   <h1>${title}</h1>
   ${lede ? `<p class="chapeau">${lede}</p>` : ''}
   <p class="auteurs">${authors}</p>
   <div class="texte">
 ${body}
   </div>
-</main>
-<footer class="pied">
-  <p class="pied__stores"><a href="${STORES.ios}" rel="noopener">App Store</a><a href="${STORES.android}" rel="noopener">Google Play</a></p>
-  <p>Tawqit — ${lang === 'en' ? 'a project of the association' : 'projet porté par l\'association'} LOGARITHMES · <a href="mailto:contact@tawqit.org">contact@tawqit.org</a> · <a href="/">tawqit.org</a></p>
-</footer>
-<script>document.getElementById('theme').addEventListener('click',function(){var r=document.documentElement,t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('tawqit-theme',t)}catch(e){}});</script>
-</body>
-</html>
 `;
 
 // ---------- Article 1 : la science des heures de prière ----------
@@ -108,10 +76,10 @@ meta.en = {
 const katexCss = '<link rel="stylesheet" href="/articles/katex/katex.min.css">\n';
 for (const lang of ['fr', 'en']) {
   const md = fs.readFileSync(path.join(SRC, `src/content/projects/tawqit.${lang}.md`), 'utf8');
-  const dir = path.join(OUT, SLUG, lang === 'fr' ? '' : 'en');
+  const dir = path.join(OUT, SLUG);
   fs.mkdirSync(dir, { recursive: true });
   const canonical = `/articles/${SLUG}/${lang === 'fr' ? '' : 'en/'}`;
-  fs.writeFileSync(path.join(dir, 'index.html'), page({
+  fs.writeFileSync(path.join(dir, `corps.${lang}.html`), page({
     lang, ...meta[lang], authors: 'Iliès Haouche', body: render(md), canonical, extraHead: katexCss,
     other: lang === 'fr'
       ? { href: `/articles/${SLUG}/en/`, lang: 'en', label: 'English' }
@@ -136,7 +104,7 @@ const SLUG2 = 'angle-de-depression-solaire';
 const md2 = fs.readFileSync(path.join(ROOT, 'tools/articles', `${SLUG2}.md`), 'utf8');
 const components2 = { ...components, img: ({ node, ...props }) => h('img', { ...props, loading: 'lazy' }) };
 const body2 = renderToStaticMarkup(h(Markdown, { remarkPlugins: [remarkGfm, remarkMath], rehypePlugins: [rehypeRaw, rehypeKatex], components: components2 }, md2));
-fs.writeFileSync(path.join(OUT, SLUG2, 'index.html'), page({
+fs.writeFileSync(path.join(OUT, SLUG2, 'corps.fr.html'), page({
   lang: 'fr', title: 'Les avis religieux et physique de l\'angle de dépression solaire', lede: '',
   description: 'Fajr et ʿIshāʾ : le seuil de 18 degrés des astronomes de l\'Islam, la convention moderne à 15 degrés, et ce que montrent la photométrie et les observatoires.',
   authors: 'Iliès Haouche · Cheikh Ismaïl ar-Roubaysi', body: body2, canonical: `/articles/${SLUG2}/`, other: null, extraHead: katexCss,

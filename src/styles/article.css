@@ -1,0 +1,52 @@
+/* Corps des articles (fragments public/articles/<slug>/corps.<lang>.html),
+   affichés dans l'appli : feuille en verre clair, texte blanc sur le fond de l'appli. */
+@font-face { font-family: "Literata"; src: url("/interventions/fonts/literata-var.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+
+.article { --peche: #F9DACA; --navy: #2C2A5A; --trait: rgba(255, 255, 255, .18); --creux: rgba(255, 255, 255, .08);
+  color: #F6F1EA; font-family: "Literata", Georgia, serif; font-size: 1.0625rem; line-height: 1.75; }
+.article a { color: var(--peche); text-decoration: underline; text-underline-offset: 3px; }
+.article a:hover { color: #fff; }
+.article .surtitre { font-family: 'CormorantSC-Medium', serif; letter-spacing: .18em; color: var(--peche); margin: 0 0 8px; font-size: .95rem; }
+.article h1 { font-family: 'CormorantSC-Regular', Georgia, serif; font-weight: 400; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; letter-spacing: .02em; margin: 0 0 16px; color: #fff; }
+.article .chapeau { font-size: 1.2rem; line-height: 1.6; margin: 0 0 12px; color: rgba(246, 241, 234, .8); }
+.article .auteurs { font-family: 'CormorantSC-Medium', serif; letter-spacing: .1em; color: var(--peche); margin: 0 0 28px; padding-bottom: 24px; border-bottom: 1px solid var(--trait); }
+
+.article .texte h2 { font-family: 'CormorantSC-Bold', Georgia, serif; font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.2; margin: 2.4em 0 .6em; padding-top: .8em; border-top: 1px solid var(--trait); color: #fff; }
+.article .texte h3 { font-family: 'CormorantSC-Bold', Georgia, serif; font-weight: 400; font-size: clamp(1.3rem, 3.2vw, 1.6rem); line-height: 1.25; margin: 1.8em 0 .5em; color: #fff; }
+.article .texte h4 { font-family: 'CormorantSC-Bold', Georgia, serif; font-weight: 400; font-size: 1.25rem; margin: 1.5em 0 .4em; color: #fff; }
+.article .texte p { margin: 0 0 1.05em; }
+.article .texte strong { color: #fff; font-weight: 700; }
+.article .texte em { font-style: italic; }
+.article .texte ul { list-style: disc; padding-left: 1.3em; margin: 0 0 1.05em; }
+.article .texte ol { list-style: decimal; padding-left: 1.3em; margin: 0 0 1.05em; }
+.article .texte li { margin-bottom: .4em; }
+.article .texte img { display: block; max-width: 100%; height: auto; margin: 1.6em auto; border-radius: 14px; }
+/* Texte clair sur fond violet : toujours la version « sombre » des figures */
+.article .texte img.only-light { display: none; }
+.article .texte blockquote { margin: 1.4em 0; padding: 14px 20px; background: rgba(249, 218, 202, .10); border: 1px solid rgba(249, 218, 202, .25); border-left: 3px solid var(--peche); border-radius: 0 14px 14px 0; }
+.article .texte blockquote p:last-child { margin-bottom: 0; }
+.article .texte hr { border: 0; border-top: 1px solid var(--trait); margin: 2.4em 0; }
+.article .texte code { font-size: .9em; background: var(--creux); padding: .1em .35em; border-radius: 5px; }
+.article .texte pre { background: var(--creux); padding: 14px 16px; border-radius: 12px; overflow-x: auto; font-size: .9rem; line-height: 1.5; }
+.article .texte pre code { background: none; padding: 0; }
+.article .tableau { overflow-x: auto; margin: 1.4em 0; border-radius: 14px; border: 1px solid var(--trait); }
+.article .texte table { border-collapse: collapse; width: 100%; font-size: .97rem; }
+.article .texte th, .article .texte td { border-bottom: 1px solid var(--trait); padding: 10px 14px; text-align: left; vertical-align: top; }
+.article .texte tr:last-child td { border-bottom: 0; }
+.article .texte th { background: rgba(255, 255, 255, .1); font-weight: 600; color: #fff; }
+.article .katex { font-size: 1.05em; }
+.article .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 1.1em 0; }
+.article .texte figure { margin: 1.8em 0; }
+.article .texte figure img { margin: 0 auto .7em; background: #fff; padding: 8px; }
+.article .texte figcaption, .article .texte .legende { font-size: .92rem; line-height: 1.5; color: rgba(246, 241, 234, .8); text-align: center; margin: 0; }
+.article .texte .legende { margin: 1.6em 0 .6em; text-align: left; }
+.article .texte .legende + .tableau { margin-top: 0; }
+.article .telecharger { margin: 0 0 24px; }
+.article .bouton { display: inline-block; background: var(--peche); color: var(--navy); text-decoration: none; padding: 12px 26px; border-radius: 999px; font-family: 'CormorantSC-Bold', serif; font-size: 1.05rem; }
+.article .bouton:hover { background: #EFCDBB; color: var(--navy); }
+
+/* Apparition au défilement, dans les deux sens */
+.article .apparait { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1); }
+.article .apparait.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .article .apparait { opacity: 1; transform: none; transition: none; } }
+@media (max-width: 600px) { .article { font-size: 1rem; } }

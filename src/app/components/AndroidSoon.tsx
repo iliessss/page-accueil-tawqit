@@ -29,7 +29,7 @@ export function AndroidSoon() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           className="relative max-w-4xl mx-auto"
         >
           {/* Main Card */}
@@ -43,7 +43,7 @@ export function AndroidSoon() {
               <motion.div
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                 transition={{ type: 'spring', stiffness: 200 }}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-[#2C2A5A]/20 backdrop-blur-sm rounded-full mb-8"
               >
@@ -114,7 +114,7 @@ export function AndroidSoon() {
                   onSubmit={handleSubmit}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                   transition={{ delay: 0.3 }}
                   className="max-w-md mx-auto"
                 >

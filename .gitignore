@@ -5,3 +5,7 @@ dist
 .DS_Store
 .env
 .env.*
+
+# Captures sources (seules les versions web sont publiées)
+src/assets/app/*.png
+src/assets/app/originaux-mosquee/

@@ -3,13 +3,20 @@
     {
       "source": "/api/prayer-times",
       "destination": "https://tawqit-api-1078926607042.europe-west1.run.app/api/prayer-times"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
     }
   ],
   "headers": [
     {
       "source": "/data/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
       ]
     }
   ]

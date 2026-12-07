@@ -41,7 +41,7 @@ export function Features() {
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
               className="group"
             >

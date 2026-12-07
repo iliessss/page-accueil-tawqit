@@ -11,20 +11,19 @@ interface FooterProps {
 export function Footer({ darkMode = false }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const backgroundImage = darkMode ? backgroundDark : backgroundLight;
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const footerLinks = {
     produit: [
-      { label: t('features'), href: '#fonctionnalites' },
-      { label: t('preview'), href: '#apercu' },
-      { label: t('about'), href: '#qui-sommes-nous' },
-      { label: t('mosqueesBannerTitle'), href: 'https://mosquees.tawqit.org', external: true }
+      { label: t('prayerTimesNav'), href: '/horaires' },
+      { label: t('about'), href: '/association' },
+      { label: t('mosqueesBannerTitle'), href: '/mosquees' }
     ],
     ressources: [
-      { label: t('faq'), href: '#faq' },
-      { label: t('methods'), href: '#methodes' },
-      { label: t('articlesNav'), href: '#articles' },
-      { label: t('support'), href: '#' },
+      { label: t('faq'), href: '/faq' },
+      { label: t('methods'), href: '/faq' },
+      { label: t('articlesNav'), href: '/articles' },
+      { label: language === 'en' ? 'Booklet' : 'Livret', href: '/livret' },
       { label: t('interventionLink'), href: '/interventions/' },
       { label: t('donateFooter'), href: 'https://donorbox.org/tawqit', external: true }
     ],
@@ -36,11 +35,9 @@ export function Footer({ darkMode = false }: FooterProps) {
   };
 
   return (
-    <footer className="relative py-16 lg:py-24" style={{ backgroundImage: `url(${backgroundImage})`, backgroundSize: 'cover' }}>
-      {/* Geometric pattern */}
-      <div className="absolute inset-0 opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNNTAgMEw1MCAxMDBNMCA1MEwxMDAgNTBNMTUgMTVMODUgODVNODUgMTVMMTUgODUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIwLjUiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIzMCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjAuNSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==')] bg-repeat pointer-events-none" />
+    <footer className="relative py-16 lg:py-20 bg-[#24224C] border-t border-white/10">
 
-      <div className="relative max-w-[1440px] mx-auto px-6 lg:px-24">
+      <div className="relative max-w-6xl mx-auto px-6">
         {/* Top Section */}
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
           {/* Logo & Description */}

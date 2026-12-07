@@ -26,7 +26,7 @@ export function Protection() {
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           >
             <h2 className="text-5xl md:text-7xl text-white mb-8">
               <span className="text-white">Complete</span>
@@ -129,7 +129,7 @@ export function Protection() {
                 initial={{ opacity: 0, scale: 0 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.5, duration: 0.5 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                 className="absolute -top-16 -left-16"
               >
                 <div className="bg-emerald-500/20 backdrop-blur-sm rounded-full p-4 border border-emerald-500/30">
@@ -141,7 +141,7 @@ export function Protection() {
                 initial={{ opacity: 0, scale: 0 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.7, duration: 0.5 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                 className="absolute -top-16 -right-16"
               >
                 <div className="bg-cyan-500/20 backdrop-blur-sm rounded-full p-4 border border-cyan-500/30">
@@ -153,7 +153,7 @@ export function Protection() {
                 initial={{ opacity: 0, scale: 0 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.9, duration: 0.5 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                 className="absolute -bottom-16 left-1/2 transform -translate-x-1/2"
               >
                 <div className="bg-purple-500/20 backdrop-blur-sm rounded-full p-4 border border-purple-500/30">
@@ -167,7 +167,7 @@ export function Protection() {
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ delay: 1, duration: 1 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
               className="absolute -bottom-20 left-1/2 transform -translate-x-1/2 text-center"
             >
               <p className="text-white/60 text-sm mb-2">Scroll to see the transformation</p>

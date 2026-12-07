@@ -5,7 +5,7 @@ import { useLanguage } from './LanguageContext';
 import type { TranslationKey } from '../translations';
 import { CityHit, PrayerDay, fetchPrayerDay, nearestCity, searchCities } from '../lib/prayerApi';
 
-const STORAGE_KEY = 'tawqit.city';
+export const STORAGE_KEY = 'tawqit.city';
 
 const DEFAULT_CITY: CityHit = {
   name: 'Paris',
@@ -35,7 +35,7 @@ const ROWS: { key: PrayerKey; label: TranslationKey; isPrayer: boolean }[] = [
   { key: 'isha', label: 'ptIsha', isPrayer: true },
 ];
 
-function loadSavedCity(): CityHit {
+export function loadSavedCity(): CityHit {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -48,8 +48,20 @@ function loadSavedCity(): CityHit {
   return DEFAULT_CITY;
 }
 
+export const CITY_EVENT = 'tawqit:city';
+
+/** Enregistre la ville et prévient les autres blocs (bandeau, page Horaires). */
+export function saveCity(c: CityHit) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(c));
+  } catch {
+    // ignore
+  }
+  window.dispatchEvent(new CustomEvent(CITY_EVENT, { detail: c }));
+}
+
 /** Secondes écoulées depuis minuit dans le fuseau de la ville. */
-function secondsOfDayIn(timezone: string): number {
+export function secondsOfDayIn(timezone: string): number {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: timezone,
     hour: '2-digit',
@@ -61,7 +73,7 @@ function secondsOfDayIn(timezone: string): number {
   return get('hour') * 3600 + get('minute') * 60 + get('second');
 }
 
-const toSeconds = (hhmm: string | null): number | null => {
+export const toSeconds = (hhmm: string | null): number | null => {
   const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm ?? '');
   return m ? Number(m[1]) * 3600 + Number(m[2]) * 60 : null;
 };
@@ -159,12 +171,15 @@ export function PrayerTimes() {
     setHits([]);
     setOpen(false);
     setNotice(null);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(c));
-    } catch {
-      // ignore
-    }
+    saveCity(c);
   };
+
+  // Ville changée depuis le bandeau du haut
+  useEffect(() => {
+    const onCity = (e: Event) => setCity((e as CustomEvent<CityHit>).detail);
+    window.addEventListener(CITY_EVENT, onCity);
+    return () => window.removeEventListener(CITY_EVENT, onCity);
+  }, []);
 
   const pickSuggestion = async (name: string) => {
     try {
@@ -261,7 +276,7 @@ export function PrayerTimes() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           className="text-center mb-12"
         >
           <h2 className="font-['CormorantSC-Bold'] text-4xl lg:text-5xl xl:text-6xl text-white mb-6 tracking-wide leading-tight">
@@ -368,7 +383,7 @@ export function PrayerTimes() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           className="relative z-10 max-w-5xl mx-auto mt-10 p-6 sm:p-8 lg:p-10 rounded-3xl bg-white/5 backdrop-blur-xl border-2 border-white/20 shadow-xl"
         >
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">

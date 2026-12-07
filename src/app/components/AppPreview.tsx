@@ -73,7 +73,7 @@ export function AppPreview({ darkMode }: AppPreviewProps) {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           className="text-center mb-16"
         >
           <h2 className="font-['CormorantSC-Regular'] text-4xl lg:text-5xl xl:text-6xl text-white mb-6 tracking-wide">
@@ -90,7 +90,7 @@ export function AppPreview({ darkMode }: AppPreviewProps) {
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
             className="relative"
           >
             <div className="relative aspect-[9/19.5] max-w-[360px] mx-auto">
@@ -171,7 +171,7 @@ export function AppPreview({ darkMode }: AppPreviewProps) {
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
             className="space-y-8"
           >
             {/* What you control */}
@@ -185,7 +185,7 @@ export function AppPreview({ darkMode }: AppPreviewProps) {
                     key={control}
                     initial={{ opacity: 0, x: 20 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                     transition={{ delay: index * 0.1 }}
                     className="flex items-start gap-4 p-5 rounded-2xl bg-white/10 backdrop-blur-sm border-2 border-white/20 hover:bg-white/15 hover:border-white/30 hover:shadow-lg transition-all group"
                   >
@@ -202,7 +202,7 @@ export function AppPreview({ darkMode }: AppPreviewProps) {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
               transition={{ delay: 0.4 }}
               className="p-8 rounded-3xl bg-white/10 backdrop-blur-2xl border-2 border-white/20 shadow-2xl"
             >

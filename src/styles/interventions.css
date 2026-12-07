@@ -1,0 +1,45 @@
+/* Formulaire « interventions » dans l'appli : habillage du site (verre clair, texte blanc)
+   posé par-dessus les styles d'origine (interventions.generated.css). */
+.interv { background: none; color: #fff; overflow-x: visible; }
+.interv .page__colonne { padding-top: clamp(2rem, 5vw, 3.5rem); }
+.interv .ouverture__logo { display: none; }
+.interv .ouverture__surtitre { font-family: 'CormorantSC-Medium', serif; color: #F9DACA; letter-spacing: .18em; }
+.interv .ouverture__titre { font-family: 'CormorantSC-Regular', serif; font-weight: 400; letter-spacing: .02em; }
+.interv .reperes svg { color: #F9DACA; }
+
+.interv .carte, .interv .pied {
+  --navy: #fff; --encre: #fff; --encre-douce: rgba(255, 255, 255, .74);
+  --filet: rgba(255, 255, 255, .2); --filet-encre: rgba(255, 255, 255, .3); --bord-champ: rgba(255, 255, 255, .45);
+  --creme-champ: rgba(255, 255, 255, .08); --violet-nuit: #F9DACA; --violet-pale: rgba(249, 218, 202, .16);
+  --dore-fonce: #F9DACA; --erreur: #FFB9AD; --erreur-fond: rgba(255, 130, 115, .16); --focus: #F9DACA;
+  color: #fff; color-scheme: dark;
+}
+.interv .carte, .interv .pied__repli {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .05));
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, .25); border-radius: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(26, 24, 56, .3);
+}
+.interv .pied__repli { border-radius: 1.25rem; padding: .25rem 1.25rem; }
+.interv .pied__signature { text-align: center; color: rgba(255, 255, 255, .7); }
+.interv .pied__signature a { color: #F9DACA; }
+.interv .etape__titre, .interv .apres__titre, .interv .titre-3 { font-family: 'CormorantSC-Bold', serif; font-weight: 400; }
+.interv .etape__n { color: #F9DACA; }
+.interv ::placeholder { color: rgba(255, 255, 255, .5); }
+.interv select option { color: #2C2A5A; background: #fff; }
+
+/* Boutons : crème, comme sur le site */
+.interv .b1 { background: #F9DACA; color: #2C2A5A; border-radius: 999px; font-family: 'CormorantSC-Bold', serif; }
+@media (hover: hover) { .interv .b1:hover { background: #EFCDBB; } }
+.interv .b1[disabled] { background: rgba(255, 255, 255, .2); color: rgba(255, 255, 255, .6); }
+
+/* Encadrés clairs : on garde un texte foncé dessus */
+.interv .avis { color: #2C2A5A; --navy: #2C2A5A; --encre-douce: #55527F; --violet-nuit: #514668; }
+.interv .recap { background: #FBE9E4; color: #2C2A5A; --navy: #2C2A5A; --erreur: #9C2F34; border-radius: 1rem; }
+
+@media (max-width: 600px) { .interv .carte { border-radius: 1.5rem; } }
+
+/* Ville / code postal / pays en grille : chaque champ occupe toute la largeur de sa colonne */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 640px) { .interv .champs-ligne--ville > .f { justify-content: stretch; } }
+}

@@ -33,19 +33,19 @@ export function FAQ() {
   };
 
   return (
-    <div className="py-24 lg:py-32 relative">
+    <div className="py-14 lg:py-20 relative">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-24">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           className="text-center mb-16"
         >
-          <h2 className="font-['CormorantSC-Bold'] text-4xl lg:text-5xl xl:text-6xl text-[#2C2A5A] mb-6 tracking-wide">
+          <h2 className="font-['CormorantSC-Bold'] text-4xl lg:text-5xl xl:text-6xl text-white mb-6 tracking-wide">
             Questions fréquentes
           </h2>
-          <p className="font-['adobe-devanagari_844'] text-xl text-[#2C2A5A]/70 max-w-2xl mx-auto leading-relaxed">
+          <p className="font-['adobe-devanagari_844'] text-xl text-white/75 max-w-2xl mx-auto leading-relaxed">
             Tout ce que vous devez savoir sur Tawqit
           </p>
         </motion.div>
@@ -57,15 +57,15 @@ export function FAQ() {
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
               transition={{ delay: index * 0.05 }}
-              className="rounded-2xl bg-white/60 backdrop-blur-sm border border-[#2C2A5A]/20 overflow-hidden hover:bg-white/80 hover:border-[#2C2A5A]/30 transition-all shadow-lg"
+              className="rounded-2xl bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-xl border border-white/25 overflow-hidden hover:border-[#F9DACA]/60 transition-all shadow-lg"
             >
               <button
                 onClick={() => toggleFAQ(index)}
                 className="w-full px-6 lg:px-8 py-6 flex items-center justify-between text-left gap-4"
               >
-                <span className="font-['CormorantSC-Regular'] text-lg lg:text-xl text-[#2C2A5A] tracking-wide">
+                <span className="font-['CormorantSC-Regular'] text-lg lg:text-xl text-white tracking-wide">
                   {faq.question}
                 </span>
                 <motion.div
@@ -73,7 +73,7 @@ export function FAQ() {
                   transition={{ duration: 0.3 }}
                   className="flex-shrink-0"
                 >
-                  <ChevronDown className="w-6 h-6 text-[#2C2A5A]" />
+                  <ChevronDown className="w-6 h-6 text-white" />
                 </motion.div>
               </button>
 
@@ -86,7 +86,7 @@ export function FAQ() {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                   >
-                    <div className="font-['adobe-devanagari_844'] px-6 lg:px-8 pb-6 text-[#2C2A5A]/70 text-base lg:text-lg leading-relaxed">
+                    <div className="font-['adobe-devanagari_844'] px-6 lg:px-8 pb-6 text-white/75 text-base lg:text-lg leading-relaxed">
                       {faq.answer}
                     </div>
                   </motion.div>
@@ -100,18 +100,18 @@ export function FAQ() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           transition={{ delay: 0.4 }}
           className="mt-16 text-center"
         >
-          <p className="font-['adobe-devanagari_844'] text-[#2C2A5A]/70 text-lg mb-6 leading-relaxed">
+          <p className="font-['adobe-devanagari_844'] text-white/75 text-lg mb-6 leading-relaxed">
             Vous avez d'autres questions ?
           </p>
           <motion.a
             href="mailto:contact@tawqit.org"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="inline-block px-8 py-4 border-2 border-[#2C2A5A]/30 text-[#2C2A5A] rounded-2xl font-['CormorantSC-Bold'] hover:bg-[#2C2A5A]/5 transition-all tracking-wide"
+            className="inline-block px-8 py-4 border border-white/40 text-white rounded-full font-['CormorantSC-Bold'] hover:bg-white/10 transition-all tracking-wide"
           >
             Contactez-nous
           </motion.a>

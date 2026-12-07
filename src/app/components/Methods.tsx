@@ -33,13 +33,13 @@ export function Methods({ darkMode = false }: MethodsProps) {
   ];
 
   return (
-    <div className="py-24 lg:py-32 relative" style={{ backgroundImage: `url(${backgroundImage})`, backgroundSize: 'cover' }}>
+    <div className="py-14 lg:py-20 relative">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-24">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           className="text-center mb-16"
         >
           <h2 className="font-['CormorantSC-Bold'] text-4xl lg:text-5xl xl:text-6xl text-white mb-6 tracking-wide leading-tight">
@@ -57,7 +57,7 @@ export function Methods({ darkMode = false }: MethodsProps) {
               key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ y: -8, transition: { duration: 0.2 } }}
               className={`group relative p-8 rounded-3xl backdrop-blur-xl border-2 transition-all shadow-xl hover:shadow-2xl ${
@@ -106,7 +106,7 @@ export function Methods({ darkMode = false }: MethodsProps) {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           transition={{ delay: 0.4 }}
           className="mt-16 text-center"
         >

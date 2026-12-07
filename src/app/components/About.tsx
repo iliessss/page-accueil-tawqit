@@ -67,19 +67,19 @@ export function About() {
   ];
 
   return (
-    <div className="py-24 lg:py-32 relative">
+    <div className="py-14 lg:py-20 relative">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-24">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           className="text-center mb-20"
         >
-          <h2 className="font-['CormorantSC-Bold'] text-4xl lg:text-5xl xl:text-6xl text-[#2C2A5A] dark:text-white mb-6">
+          <h2 className="font-['CormorantSC-Bold'] text-4xl lg:text-5xl xl:text-6xl text-white mb-6">
             {t('aboutTitle')}
           </h2>
-          <p className="font-['adobe-devanagari_844'] text-xl text-[#2C2A5A]/70 dark:text-white/70 max-w-3xl mx-auto leading-relaxed">
+          <p className="font-['adobe-devanagari_844'] text-xl text-white/70 max-w-3xl mx-auto leading-relaxed">
             {t('aboutSubtitle')}
           </p>
         </motion.div>
@@ -89,12 +89,10 @@ export function About() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
             transition={{ delay: 0.2 }}
-            className="relative p-12 lg:p-16 rounded-[3rem] bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-2xl border-2 border-white/30 overflow-hidden shadow-2xl"
+            className="relative p-8 lg:p-12 rounded-[2rem] bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-xl border border-white/25 overflow-hidden shadow-2xl"
           >
-            {/* Glow effect */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#E5D6BF]/30 rounded-full blur-[140px]" />
             
             <div className="relative z-10">
               {/* Profile Section */}
@@ -103,7 +101,7 @@ export function About() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                   transition={{ delay: 0.3 }}
                   className="flex-shrink-0"
                 >
@@ -126,13 +124,13 @@ export function About() {
                   <motion.div
                     initial={{ opacity: 0, x: 30 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                     transition={{ delay: 0.4 }}
                   >
-                    <h3 className="font-['CormorantSC-Bold'] text-3xl lg:text-4xl text-[#2C2A5A] dark:text-white mb-4">
+                    <h3 className="font-['CormorantSC-Bold'] text-3xl lg:text-4xl text-white mb-4">
                       {t('aboutSheikhName')}
                     </h3>
-                    <p className="font-['CormorantSC-Regular'] text-xl text-[#2C2A5A]/80 dark:text-white/80 mb-8">
+                    <p className="font-['CormorantSC-Regular'] text-xl text-white/80 mb-8">
                       {t('aboutSheikhTitle')}
                     </p>
 
@@ -143,12 +141,12 @@ export function About() {
                           key={item.title}
                           initial={{ opacity: 0, y: 20 }}
                           whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
+                          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                           transition={{ delay: 0.5 + index * 0.1 }}
-                          className="flex items-center gap-3 p-3 bg-[#2C2A5A]/10 dark:bg-white/10 rounded-2xl"
+                          className="flex items-center gap-3 p-3 bg-white/10 rounded-2xl"
                         >
-                          <item.icon className="w-5 h-5 text-[#2C2A5A] dark:text-white flex-shrink-0" />
-                          <span className="font-['adobe-devanagari_844'] text-sm text-[#2C2A5A] dark:text-white">
+                          <item.icon className="w-5 h-5 text-white flex-shrink-0" />
+                          <span className="font-['adobe-devanagari_844'] text-sm text-white">
                             {item.title}
                           </span>
                         </motion.div>
@@ -162,26 +160,26 @@ export function About() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                 transition={{ delay: 0.6 }}
                 className="space-y-6"
               >
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutBio1')}
                 </p>
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutBio2')}
                 </p>
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutBio3')}
                 </p>
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutBio4')}
                 </p>
                 <div className="pt-2">
                   <a
                     href="/interventions/"
-                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#514668] hover:bg-[#2C2A5A] text-white font-['CormorantSC-Bold'] text-base leading-tight transition-colors shadow-lg"
+                    className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#F9DACA] hover:bg-[#EFCDBB] text-[#2C2A5A] font-['CormorantSC-Bold'] text-base leading-tight transition-colors shadow-lg"
                   >
                     {t('interventionCta')}
                     <span aria-hidden="true">→</span>
@@ -195,12 +193,10 @@ export function About() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
             transition={{ delay: 0.3 }}
-            className="relative p-12 lg:p-16 rounded-[3rem] bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-2xl border-2 border-white/30 overflow-hidden shadow-2xl"
+            className="relative p-8 lg:p-12 rounded-[2rem] bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-xl border border-white/25 overflow-hidden shadow-2xl"
           >
-            {/* Glow effect */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#F9DACA]/30 rounded-full blur-[140px]" />
             
             <div className="relative z-10">
               {/* Profile Section */}
@@ -209,7 +205,7 @@ export function About() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                   transition={{ delay: 0.4 }}
                   className="flex-shrink-0"
                 >
@@ -232,13 +228,13 @@ export function About() {
                   <motion.div
                     initial={{ opacity: 0, x: 30 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                     transition={{ delay: 0.5 }}
                   >
-                    <h3 className="font-['CormorantSC-Bold'] text-3xl lg:text-4xl text-[#2C2A5A] dark:text-white mb-4">
+                    <h3 className="font-['CormorantSC-Bold'] text-3xl lg:text-4xl text-white mb-4">
                       {t('aboutIlyesName')}
                     </h3>
-                    <p className="font-['CormorantSC-Regular'] text-xl text-[#2C2A5A]/80 dark:text-white/80 mb-8">
+                    <p className="font-['CormorantSC-Regular'] text-xl text-white/80 mb-8">
                       {t('aboutIlyesTitle')}
                     </p>
 
@@ -249,12 +245,12 @@ export function About() {
                           key={item.title}
                           initial={{ opacity: 0, y: 20 }}
                           whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
+                          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                           transition={{ delay: 0.5 + index * 0.1 }}
-                          className="flex items-center gap-3 p-3 bg-[#2C2A5A]/10 dark:bg-white/10 rounded-2xl"
+                          className="flex items-center gap-3 p-3 bg-white/10 rounded-2xl"
                         >
-                          <item.icon className="w-5 h-5 text-[#2C2A5A] dark:text-white flex-shrink-0" />
-                          <span className="font-['adobe-devanagari_844'] text-sm text-[#2C2A5A] dark:text-white">
+                          <item.icon className="w-5 h-5 text-white flex-shrink-0" />
+                          <span className="font-['adobe-devanagari_844'] text-sm text-white">
                             {item.title}
                           </span>
                         </motion.div>
@@ -268,20 +264,20 @@ export function About() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                 transition={{ delay: 0.7 }}
                 className="space-y-6"
               >
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutIlyesBio1')}
                 </p>
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutIlyesBio2')}
                 </p>
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutIlyesBio3')}
                 </p>
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutIlyesBio4')}
                 </p>
               </motion.div>
@@ -292,12 +288,10 @@ export function About() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
             transition={{ delay: 0.4 }}
-            className="relative p-12 lg:p-16 rounded-[3rem] bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-2xl border-2 border-white/30 overflow-hidden shadow-2xl"
+            className="relative p-8 lg:p-12 rounded-[2rem] bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-xl border border-white/25 overflow-hidden shadow-2xl"
           >
-            {/* Glow effect */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#F9DACA]/30 rounded-full blur-[140px]" />
             
             <div className="relative z-10">
               {/* Profile Section */}
@@ -306,7 +300,7 @@ export function About() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                   transition={{ delay: 0.5 }}
                   className="flex-shrink-0"
                 >
@@ -329,13 +323,13 @@ export function About() {
                   <motion.div
                     initial={{ opacity: 0, x: 30 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                     transition={{ delay: 0.6 }}
                   >
-                    <h3 className="font-['CormorantSC-Bold'] text-3xl lg:text-4xl text-[#2C2A5A] dark:text-white mb-2">
+                    <h3 className="font-['CormorantSC-Bold'] text-3xl lg:text-4xl text-white mb-2">
                       {t('aboutIliesName')}
                     </h3>
-                    <p className="font-['CormorantSC-Regular'] text-lg text-[#2C2A5A]/80 dark:text-white/80 mb-8">
+                    <p className="font-['CormorantSC-Regular'] text-lg text-white/80 mb-8">
                       {t('aboutIliesTitle')}
                     </p>
 
@@ -346,12 +340,12 @@ export function About() {
                           key={item.title}
                           initial={{ opacity: 0, y: 20 }}
                           whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ once: true }}
+                          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                           transition={{ delay: 0.5 + index * 0.1 }}
-                          className="flex items-center gap-3 p-3 bg-[#2C2A5A]/10 dark:bg-white/10 rounded-2xl"
+                          className="flex items-center gap-3 p-3 bg-white/10 rounded-2xl"
                         >
-                          <item.icon className="w-5 h-5 text-[#2C2A5A] dark:text-white flex-shrink-0" />
-                          <span className="font-['adobe-devanagari_844'] text-sm text-[#2C2A5A] dark:text-white">
+                          <item.icon className="w-5 h-5 text-white flex-shrink-0" />
+                          <span className="font-['adobe-devanagari_844'] text-sm text-white">
                             {item.title}
                           </span>
                         </motion.div>
@@ -365,20 +359,20 @@ export function About() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
                 transition={{ delay: 0.8 }}
                 className="space-y-6"
               >
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutIliesBio1')}
                 </p>
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutIliesBio2')}
                 </p>
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutIliesBio3')}
                 </p>
-                <p className="font-['adobe-devanagari_844'] text-lg text-[#2C2A5A] dark:text-white/90 leading-relaxed">
+                <p className="font-['adobe-devanagari_844'] text-lg text-white/90 leading-relaxed">
                   {t('aboutIliesBio4')}
                 </p>
               </motion.div>

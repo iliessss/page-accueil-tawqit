@@ -29,7 +29,7 @@ export function SectionSeparator({
       <motion.svg
         initial={{ opacity: 0, y: position === 'bottom' ? 20 : -20 }}
         whileInView={{ opacity: 0.15, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
         transition={{ duration: 0.8 }}
         className="w-full h-16 md:h-24"
         viewBox="0 0 1440 96"

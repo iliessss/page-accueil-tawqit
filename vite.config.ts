@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import path from 'path'
+import fs from 'fs'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 
@@ -16,9 +17,29 @@ function figmaAssetResolver() {
   }
 }
 
+// En dev : sert les pages statiques de public/ (articles, interventions) quand on
+// ouvre leur dossier (/articles/xxx/), comme Vercel en production, au lieu de
+// renvoyer l'appli React.
+function publicDirIndex() {
+  return {
+    name: 'public-dir-index',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const url = (req.url || '').split('?')[0]
+        if (url !== '/' && url.endsWith('/')) {
+          const file = path.resolve(__dirname, 'public' + decodeURI(url), 'index.html')
+          if (fs.existsSync(file)) req.url = url + 'index.html'
+        }
+        next()
+      })
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
     figmaAssetResolver(),
+    publicDirIndex(),
     // The React and Tailwind plugins are both required for Make, even if
     // Tailwind is not being actively used – do not remove them
     react(),

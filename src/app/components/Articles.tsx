@@ -1,9 +1,12 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { Link } from 'react-router';
 import { BookOpen } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 import backgroundLight from 'figma:asset/e24de73c67279cf27f53290c20cb3ea4e31a70b6.png';
 import backgroundDark from 'figma:asset/8e763fc6c51997bb726189026bda5de1dc5e82de.png';
+
+const MotionLink = motion.create(Link);
 
 interface ArticlesProps {
   darkMode?: boolean;
@@ -29,12 +32,12 @@ export function Articles({ darkMode = false }: ArticlesProps) {
   ];
 
   return (
-    <div className="py-24 lg:py-32 relative" style={{ backgroundImage: `url(${backgroundImage})`, backgroundSize: 'cover' }}>
+    <div className="py-14 lg:py-20 relative">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
           className="text-center mb-16"
         >
           <h2 className="font-['CormorantSC-Bold'] text-4xl lg:text-5xl xl:text-6xl text-white mb-6 tracking-wide leading-tight">
@@ -47,12 +50,12 @@ export function Articles({ darkMode = false }: ArticlesProps) {
 
         <div className="flex flex-wrap justify-center gap-8">
           {articles.map((article, index) => (
-            <motion.a
+            <MotionLink
               key={article.href}
-              href={article.href}
+              to={article.href}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
               transition={{ delay: index * 0.1 }}
               className="group flex flex-col w-full max-w-xl rounded-[2rem] bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-xl border border-white/25 shadow-xl p-8 lg:p-10 transition-colors hover:border-[#F9DACA]/70"
             >
@@ -74,7 +77,7 @@ export function Articles({ darkMode = false }: ArticlesProps) {
                 {article.action ?? t('articleRead')}
                 <span aria-hidden="true">→</span>
               </span></span>
-            </motion.a>
+            </MotionLink>
           ))}
         </div>
       </div>

@@ -34,7 +34,7 @@ export function InterventionBanner() {
             {...(card.external && { target: '_blank', rel: 'noopener noreferrer' })}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 'some', margin: '0px 0px -80px 0px' }}
             transition={{ delay: index * 0.1 }}
             className={`group flex flex-col rounded-[2rem] bg-gradient-to-br from-white/15 to-white/5 backdrop-blur-xl border border-white/25 shadow-xl p-5 sm:p-8 transition-colors hover:border-[#F9DACA]/70`}
           >
